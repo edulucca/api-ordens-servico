@@ -1,0 +1,41 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: api-ordens-servico
+  title: Ordens de Serviço API
+  description: Microsserviço de gestão de OS, integra com o estoque legado de peças.
+  tags: [java, spring-boot, microservice]
+spec:
+  type: service
+  lifecycle: production
+  owner: group:squad-maintenance-core
+  system: maintenance-manager
+  providesApis:
+    - openapi-ordens-servico
+  dependsOn:
+    - resource:db-legado-inventario # Referencia o Oracle que está no repo central
+    - resource:cluster-logs-manutencao # Referencia o Mongo
+    - resource:kafka-eventos-core # Referencia o Kafka
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: openapi-ordens-servico
+  title: API de Ordens de Serviço
+  tags: [rest, openapi]
+spec:
+  type: openapi
+  lifecycle: production
+  owner: group:squad-maintenance-core
+  system: maintenance-manager
+  definition: |
+    openapi: "3.0.0"
+    info:
+      version: 1.0.0
+      title: Ordens de Serviço API
+    paths:
+      /os:
+        post:
+          summary: Cria uma nova OS
